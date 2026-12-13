@@ -1,0 +1,33 @@
+<ContentPage x:Class="SpendNote.Pages.RegistrationPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             NavigationPage.HasNavigationBar="False"
+             Background="{AppThemeBinding Dark=Black, Light=White}">
+    <VerticalStackLayout VerticalOptions="Center" Margin="100">
+        <Label Text="Вход в аккаунт" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalTextAlignment="Center" FontSize="20"/>
+        <Entry Placeholder="Введите имя пользователя"/>
+        <Grid ColumnDefinitions="*, auto">
+            <Entry Placeholder="Введите пароль" Grid.Column="0" IsPassword="{Binding IsPasswordHidden}"/>
+            <ImageButton x:Name="ShowPassowordButton" Source="{AppThemeBinding Light=eyes_open.png, Dark=eyes_open_white.png}" HeightRequest="24" WidthRequest="24" Grid.Column="1" Command="{Binding TogglePasswordCommand}">
+                <ImageButton.Triggers>
+                    <DataTrigger TargetType="ImageButton" Binding="{Binding IsPasswordHidden}" Value="False">
+                        <Setter Property="Source" Value="{AppThemeBinding Light=eyes_close.png, Dark=eyes_close_white.png}"/>
+                    </DataTrigger>
+                </ImageButton.Triggers>
+            </ImageButton>
+        </Grid>
+        <Button Text="Войти"/>
+        <Label>
+            <Label.FormattedText>
+                <FormattedString>
+                    <Span Text="Нет аккаунта?" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Span TextColor="Green"  TextDecorations="Underline" Text=" Создай его">
+                        <Span.GestureRecognizers>
+                            <TapGestureRecognizer Command=""/>
+                        </Span.GestureRecognizers>
+                    </Span>
+                </FormattedString>
+            </Label.FormattedText>
+        </Label>
+    </VerticalStackLayout>
+</ContentPage>

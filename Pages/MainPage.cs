@@ -20,7 +20,7 @@ namespace SpendNote.Pages
         public MainPage(IScreenshotProtectionService screenshotProtect)
         { 
             NavigationPage.SetHasNavigationBar(this, false);
-            CheckLogin();
+            Loaded += async (_, _) => await CheckLogin();
             isDarkMode = Application.Current?.RequestedTheme == AppTheme.Dark;
 
             var HaventAccount = new Button { Text = "Нет аккаунта", BackgroundColor = Colors.Transparent };
@@ -35,11 +35,29 @@ namespace SpendNote.Pages
 
             HaveAccount.TextColor = isDarkMode ? Colors.White : Colors.Black;
 
+            var passwordGrid = new Grid() { 
+                ColumnDefinitions =
+                {
+                    new ColumnDefinition{Width = GridLength.Star},
+                    new ColumnDefinition{Width = GridLength.Star},
+                }
+            };
+
+            var RegpasswordGrid = new Grid() { 
+                ColumnDefinitions =
+                {
+                    new ColumnDefinition{Width = GridLength.Star},
+                    new ColumnDefinition{Width = GridLength.Star},
+                }
+            };
+
             var ShowPasswordButton = new ImageButton { Source = isDarkMode ? "eyes_open_white.png" : "eyes_open.png", WidthRequest = 24, HeightRequest = 24, BackgroundColor = Colors.Transparent };
             var RegShowPasswordButton = new ImageButton { Source = isDarkMode ? "eyes_open_white.png" : "eyes_open.png", WidthRequest = 24, HeightRequest = 24, BackgroundColor = Colors.Transparent };
             var RegShowConfirmPasswordButton = new ImageButton { Source = isDarkMode ? "eyes_open_white.png" : "eyes_open.png", WidthRequest = 24, HeightRequest = 24, BackgroundColor = Colors.Transparent };
 
-            var horizontal = new HorizontalStackLayout { Children = { PasswordInputField, ShowPasswordButton } };
+            passwordGrid.Add(PasswordInputField, 0, 0);
+            passwordGrid.Add(ShowPasswordButton, 1, 0);
+
             var regPasswordHorizontal = new HorizontalStackLayout { Children = { RegPassword, RegShowPasswordButton } };
             var regConfirmPasswordHorizontal = new HorizontalStackLayout { Children = { RegConfirmPassword, RegShowConfirmPasswordButton } };
 
@@ -67,7 +85,17 @@ namespace SpendNote.Pages
             {
                 HorizontalOptions = LayoutOptions.Center,
                 VerticalOptions = LayoutOptions.Center,
-                Children = { new Label { Text = "Вход в аккаунт", FontAttributes = FontAttributes.Bold, FontSize = 20, TextColor = isDarkMode ? Colors.White : Colors.Black, HorizontalTextAlignment = TextAlignment.Center }, UsernameInputField, horizontal, navGUI, SignInButton }
+                Children = { 
+                    new Label { Text = "Вход в аккаунт", 
+                        FontAttributes = FontAttributes.Bold, 
+                        FontSize = 20, TextColor = isDarkMode ? Colors.White : Colors.Black, 
+                        HorizontalTextAlignment = TextAlignment.Center }, 
+
+                    UsernameInputField, 
+                    passwordGrid, 
+                    navGUI, 
+                    SignInButton 
+                }
             };
 
             var registritionPanel = new VerticalStackLayout
@@ -121,7 +149,7 @@ namespace SpendNote.Pages
             {
                 if (string.IsNullOrWhiteSpace(UsernameInputField.Text) || string.IsNullOrWhiteSpace(PasswordInputField.Text))
                 {
-                    await DisplayAlert("Ошибка", $"Есть пустые поля", "Ok");
+                    await DisplayAlertAsync("Ошибка", $"Есть пустые поля", "Ok");
                     return;
                 }
 
@@ -132,7 +160,7 @@ namespace SpendNote.Pages
                 var user = await firebaseService.LoginUser(UsernameInputField.Text, hashPassword);
                 if (user == null)
                 {
-                    await DisplayAlert("Ошибка", "Такого пользователя не существует", "Ok");
+                    await DisplayAlertAsync("Ошибка", "Такого пользователя не существует", "Ok");
                     return;
                 }
                 await SecureStorage.Default.SetAsync(nameof(user.Id), user.Id);
@@ -146,7 +174,7 @@ namespace SpendNote.Pages
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Ошибка", $"Ошибка: {ex.InnerException?.Message ?? ex.Message}", "Ok");
+                await DisplayAlertAsync("Ошибка", $"Ошибка: {ex.InnerException?.Message ?? ex.Message}", "Ok");
             }
         }
 
@@ -156,13 +184,13 @@ namespace SpendNote.Pages
             {
                 if (string.IsNullOrWhiteSpace(RegUsernameInputField.Text) || string.IsNullOrWhiteSpace(RegPassword.Text) || string.IsNullOrWhiteSpace(RegConfirmPassword.Text))
                 {
-                    await DisplayAlert("Ошибка", $"Есть пустые поля", "Ok");
+                    await DisplayAlertAsync("Ошибка", $"Есть пустые поля", "Ok");
                     return;
                 }
 
                 if (RegPassword.Text != RegConfirmPassword.Text)
                 {
-                    await DisplayAlert("Ошибка", $"Пароль не совпадает", "Ok");
+                    await DisplayAlertAsync("Ошибка", $"Пароль не совпадает", "Ok");
                     return;
                 }
 
@@ -187,7 +215,7 @@ namespace SpendNote.Pages
             }
             catch (Exception ex)
             {
-                await DisplayAlert("Ошибка", $"Ошибка: {ex.InnerException?.Message ?? ex.Message}", "Ok");
+                await DisplayAlertAsync("Ошибка", $"Ошибка: {ex.InnerException?.Message ?? ex.Message}", "Ok");
             }
         }
 

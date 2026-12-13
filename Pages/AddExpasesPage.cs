@@ -46,6 +46,12 @@ namespace SpendNote.Pages
                 HorizontalTextAlignment = TextAlignment.Center
             };
 
+            var addButton = new Button
+            {
+                Text = "Добавить",
+                Margin = new Thickness(20, 0)
+            };
+
             var addExpenses = new Grid {
                 ColumnDefinitions =
                 {
@@ -67,6 +73,8 @@ namespace SpendNote.Pages
             addExpenses.SetColumnSpan(descriptionText, 2);
             addExpenses.Add(priceText, 0, 2);
             addExpenses.SetColumnSpan(priceText, 2);
+            addExpenses.Add(addButton, 0, 3);
+            addExpenses.SetColumnSpan(addButton, 2);
             Content = addExpenses;
         }
 

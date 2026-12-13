@@ -7,7 +7,7 @@ namespace SpendNote
     {
         public App(IScreenshotProtectionService protectionService)
         {
-            MainPage = new NavigationPage(new MainPage(protectionService));
+            MainPage = new NavigationPage(new RegistrationPage(protectionService));
         }
     }
 }
